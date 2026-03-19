@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Omygod</title>
+  <link rel="stylesheet" href="css.css" />
+  <script src="noble-curves.js"></script>
+
+  <script type="module">    import("./module.js?v=" + Date.now());  </script>
+
+<style>
+.highlight-copy {
+  background: #ffe58a;
+  transition: background 1s ease;
+}
+.highlight-fade {
+  background: transparent;
+}
+</style>
+
+</head>
+<body>
+
+<h1>Omygod <button onclick="OMG.shareMy()">поделиться моим ключом</button></h1>
+
+<p><b>Напиши сообщение для шифрования:</b>
+
+<div style='position:relative;max-width:800px;'>
+<span style='position:absolute;right:10px;top:10px;cursor:pointer;' onclick="dom('ta').value=''">❌</span>
+<!-- span style='position:absolute;right:10px;top:35px;cursor:pointer;' onclick="cpbufi(dom('ta'))">📋</span -->
+<textarea id='ta' style="height:150px;"></textarea>
+</div>
+
+<div>
+<button onclick="OMG.do()">Шифровать</button>
+для:
+<select id='encoder' onchange="OMG.set_encoder(this.value)"></select>
+словарь:
+<select id='mode' onchange="OMG.set_mode(this.value); OMG.do()"></select>
+</div>
+
+<p><b>Вставь текст для расшифровки:</b>
+
+<div style='position:relative;max-width:800px;'>
+<span style='position:absolute;right:10px;top:10px;cursor:pointer;' onclick="dom('taout').value=''">❌</span>
+<!-- span style='position:absolute;right:10px;top:35px;cursor:pointer;' onclick="cpbufi(dom('taout'))">📋</span -->
+<textarea id='taout' style="height:150px;"></textarea>
+<div>
+<button onclick="OMG.doDecode()">Расшифровать</button>
+<button onclick="cpbufi(dom('taout'))">скопировать</button>
+</div>
+<div id='er' style='color:red'></div>
+</div>
+
+</body>
+</html>
